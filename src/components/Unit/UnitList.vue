@@ -1,21 +1,83 @@
 <template>
-        
-        <!-- Page Heading -->
-        <div class="d-sm-flex align-items-center justify-content-between mt-4 mb-4">
-            <h1 class="h3 mb-0 text-gray-800"></h1>
-            <button class="d-none d-sm-inline-block btn btn-primary shadow-sm">
-                <i class="fas fa-download fa-sm text-white-50"></i> Generate Report
-            </button>
+      
+    <div class="container mt-5">
+      <h3><strong>All Units</strong></h3>
+      <router-link to="/add_unit" class="btn btn-primary mb-3">Add New Unit</router-link>
+      <div class="row">
+        <div class="col-12">
+          <table class="table">
+            <tr>
+              <th>#SL</th>
+              <th>Property</th>
+              <th>Unit Number</th>
+              <th>Floor</th>
+              <th>Size (sq ft)</th>
+              <th>Bedrooms</th>
+              <th>Bathrooms</th>
+              <th>Rent Amount</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+            <tr v-for="unit in unitData" :key="unit.id">
+              <td>{{ unit.id }}</td>
+              <td>{{ unit.property.name }}</td>
+              <td>{{ unit.unit_number }}</td>
+              <td>{{ unit.floor }}</td>
+              <td>{{ unit.size }}</td>
+              <td>{{ unit.bedrooms }}</td>
+              <td>{{ unit.bathrooms }}</td>
+              <td>{{ unit.rent_amount }}</td>
+              <td>{{ unit.status }}</td>
+              <td>
+                <router-link :to="'/edit_unit/'+unit.id" class="btn btn-sm btn-primary me-2">Edit</router-link>
+                <button @click="deleteUnit(unit.id)" class="btn btn-sm btn-danger">Delete</button>
+              </td>
+            </tr>
+          </table>
         </div>
+      </div>
+    </div>
     
 </template>
 
 <script>
-export default {
-  name: 'UnitList',
-  props: {
-    msg: String
+  import DataService from "../../services/DataService";
+  export default {
+    name: 'UnitList',
+    data() {
+      return {
+        unitData:[],
+      };
+    },
+    props: {
+      msg: String
+    },methods: {
+      getData() {
+        DataService.UnitList()
+          .then(response => {
+            if(response.data)
+              this.unitData= response.data;
+            else
+              alert(response.data.error)
+          })
+          .catch(e => {
+            console.log(e);
+        });
+      },
+      deleteUnit(id) {
+        DataService.DeleteUnit(id)
+          .then(response => {
+            console.log(response.data);
+            alert('Unit deleted successfully!');
+            this.getData(); // Refresh the list
+          })
+          .catch(e => {
+            console.log(e);
+        });
+      }
+    }, mounted() {
+      this.getData();
+    }
   }
-}
 </script>
 

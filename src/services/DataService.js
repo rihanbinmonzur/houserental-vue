@@ -4,11 +4,23 @@ class DataService {
   login(data) {
     return http.post("/login", data);
   }
-  BatchEnroll(uid) {
-    return http.get(`/batchEnroll?student_id=${uid}`);
+  UnitList() {
+    return http.get(`/units`);
   }
-  batcheDetail(bid) {
-    return http.get(`/course_details/${bid}`);
+  SingleUnit(id) {
+    return http.get(`/units/${id}`);
+  }
+  UpdateUnit(id, data) {
+    return http.put(`/units/${id}`, data);
+  }
+  DeleteUnit(id) {
+    return http.delete(`/units/${id}`);
+  }
+  AddUnit(data) {
+    return http.post("/units", data);
+  }
+  PropartyList() {
+    return http.get(`/properties`);
   }
 }
 

@@ -19,6 +19,17 @@ const routes =  [
     name: "unit_list",
     component: () => import("./components/Unit/UnitList")
   },
+  {
+    path: "/add_unit",
+    alias: "/add_unit",
+    name: "add_unit",
+    component: () => import("./components/Unit/UnitCreate")
+  },
+  {
+    path:"/edit_unit/:id",
+    name:"edit_unit",
+    component: () => import("./components/Unit/UnitEdit")
+  }
 ];
 
 const router = createRouter({
