@@ -60,7 +60,7 @@
                     </select>
                 </div>
             </div>
-            <button type="submit" @click="UpdateUnit" class="btn btn-primary">Add Unit</button>
+            <button type="submit" @click="UpdateUnit" class="btn btn-primary">updat</button>
         </div>
         </form>
     </div>

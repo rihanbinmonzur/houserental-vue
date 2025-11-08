@@ -26,29 +26,17 @@
                         </router-link>
                       </li>
                       <li class="nav-item">
-                          <a class="nav-link" href="#">
-                              <i class="fas fa-users"></i>
-                              All Users
-                          </a>
+                        <router-link v-if="uid" :to="'/tenantli/'" class="nav-link">
+                          <i class="fas fa-home"></i> All Tenant
+                        </router-link>
                       </li>
                       <li class="nav-item">
-                          <a class="nav-link" href="#">
-                              <i class="fas fa-flag"></i>
-                              Reported Listings
-                          </a>
+                        <router-link v-if="uid" :to="'/rents/'" class="nav-link">
+                          <i class="fas fa-home"></i> Rent Management
+                        </router-link>
                       </li>
-                      <li class="nav-item">
-                          <a class="nav-link" href="#">
-                              <i class="fas fa-user-clock"></i>
-                              Pending Approvals
-                          </a>
-                      </li>
-                      <li class="nav-item">
-                          <a class="nav-link" href="#">
-                              <i class="fas fa-ban"></i>
-                              Banned Users
-                          </a>
-                      </li>
+                      
+                     
                   </ul>
               </div>
           </nav>

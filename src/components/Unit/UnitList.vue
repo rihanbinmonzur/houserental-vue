@@ -29,8 +29,8 @@
               <td>{{ unit.rent_amount }}</td>
               <td>{{ unit.status }}</td>
               <td>
-                <router-link :to="'/edit_unit/'+unit.id" class="btn btn-sm btn-primary me-2">Edit</router-link>
-                <button @click="deleteUnit(unit.id)" class="btn btn-sm btn-danger">Delete</button>
+                <router-link :to="'/edit_unit/'+unit.id" class="btn btn-sm btn-primary me-2 text-dark">Edit</router-link>
+                <button @click="deleteUnit(unit.id)" class="btn btn-sm btn-danger text-dark">Delete</button>
               </td>
             </tr>
           </table>

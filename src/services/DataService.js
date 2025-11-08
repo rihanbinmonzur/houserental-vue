@@ -22,6 +22,47 @@ class DataService {
   PropartyList() {
     return http.get(`/properties`);
   }
+  TenantList(){
+    return http.get("/tenantli");
+  }
+  AddTenant(data){
+    return http.post("/tenantli", data);
+  }
+  EditTenant(id,data){
+    return http.post(`/tenantli/${id}`, data);
+  }
+  singleTenant(id){
+    return http.get(`/tenantli/${id}`);
+  }
+
+  // Rent API Methods
+  getRents() {
+    return http.get('/rents');
+  }
+
+  getRentsByTenant(tenantId) {
+    return http.get(`/rents/tenant/${tenantId}`);
+  }
+
+  getOverdueRents() {
+    return http.get('/rents/status/overdue');
+  }
+
+  getSingleRent(id) {
+    return http.get(`/rents/${id}`);
+  }
+
+  createRent(data) {
+    return http.post('/rents', data);
+  }
+
+  updateRent(id, data) {
+    return http.put(`/rents/${id}`, data);
+  }
+
+  deleteRent(id) {
+    return http.delete(`/rents/${id}`);
+  }
 }
 
 export default new DataService();
